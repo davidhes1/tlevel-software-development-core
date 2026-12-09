@@ -114,9 +114,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .paper header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .paper header h2 { margin: 0; font-size: 1.5rem; }
 .markbar { display: flex; gap: 4px; height: 70px; margin: 10px 0 14px; }
-.seg { --n: 1; flex: var(--n) 1 0; min-width: 34px; position: relative; border: 2px solid var(--hue); border-radius: 6px; background: var(--surface2); overflow: hidden; text-decoration: none; display: block; }
+.seg { flex: var(--marks) 1 0; min-width: 40px; position: relative; border: 2px solid var(--hue); border-radius: 6px; background: var(--surface2); overflow: hidden; text-decoration: none; display: block; }
 .seg .fill { position: absolute; left: 0; right: 0; bottom: 0; height: var(--p, 0%); background: var(--hue); opacity: .85; transition: height .5s; }
 .seg .n { position: absolute; top: 5px; left: 5px; min-width: 24px; height: 24px; display: grid; place-items: center; background: var(--surface); color: var(--ink); border: 2px solid var(--hue); border-radius: 5px; font-family: var(--f-head); font-weight: 800; font-size: .95rem; padding: 0 4px; }
+@media (max-width: 480px) { .seg { flex-basis: 24px; } }
+.seg .sample-marks { position: absolute; bottom: 4px; left: 5px; padding: 0 4px; border-radius: 3px; color: var(--ink); background: var(--surface); font-size: .85rem; font-weight: 700; }
 .seg:hover { transform: translateY(-2px); }
 .arealist { list-style: none; margin: 0; padding: 0; }
 .arealist li a { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 48px; }
@@ -726,6 +728,142 @@ mark { background: var(--hl); color: var(--hl-ink); border-radius: 3px; padding:
 :root[data-district="transit"] .qa.a2 { background: #096763; color: #fff; }
 .qa span { opacity: 1; }
 .btn.primary:hover, .btn.primary:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); text-decoration: underline; }
+
+/* Software Core cover, paper directory and worked lessons. */
+:root[data-district="transit"] {
+  --bg:#f5f5ee; --surface:#fffef8; --surface2:#e9eee7; --ink:#132c2b; --muted:#415956;
+  --accent:#14615e; --accent-tint:#d9ede7; --line:#c5d0c8; --hl:#ffbe94; --hl-ink:#251b16;
+  --f-head:'Bricolage Grotesque',system-ui,sans-serif; --d-bar:#70bcaa;
+}
+@media (prefers-color-scheme:dark) {
+  :root[data-district="transit"]:not([data-theme="light"]) {
+    --bg:#122425; --surface:#162f30; --surface2:#213a3a; --ink:#f1f5e9;
+    --muted:#b4cac4; --accent:#97ded0; --accent-tint:#204943; --line:#47625e; --hl:#ffbe94; --hl-ink:#251b16;
+  }
+}
+:root[data-theme="dark"][data-district="transit"] {
+  --bg:#122425; --surface:#162f30; --surface2:#213a3a; --ink:#f1f5e9;
+  --muted:#b4cac4; --accent:#97ded0; --accent-tint:#204943; --line:#47625e; --hl:#ffbe94; --hl-ink:#251b16;
+}
+:root[data-district] .topbar {background:#102b2c;border-bottom-width:2px}
+.topbar .in,.wrap.home {max-width:1100px}
+.topbar .in {padding:8px clamp(12px,2vw,26px);flex-wrap:wrap}
+.topbar .brand {font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.1rem;display:inline-flex;align-items:center;gap:8px}
+.brand::before {content:'‹/›';display:inline-grid;place-items:center;min-width:32px;height:29px;border:1px solid #68aba1;border-radius:6px;color:#b0e8d7;font:700 15px/1 monospace}
+.wrap.home {padding-inline:clamp(12px,2vw,26px)}
+.studio-hero {display:grid;grid-template-columns:1.14fr 1fr;align-items:stretch;background:#123b3a;color:#fffdf1;margin:22px 0 0;border-radius:20px;overflow:hidden;padding:0;isolation:isolate}
+.studio-lead {padding:clamp(22px,3.5vw,46px);min-width:0}
+.hero .studio-kicker,.case-kind,.paper-id,.feature-caption small {
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.74rem;letter-spacing:.07em;font-weight:700;
+}
+.hero .studio-kicker {color:#b9e2d3;margin:0 0 1.3rem}
+.studio-kicker span {color:#ffbc92;padding:0 .22em}
+.studio-hero h1 {font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(2.55rem,5.1vw,4.4rem);line-height:.97;letter-spacing:-.055em;color:#fffdf1;margin:0 0 .24em;overflow-wrap:anywhere}
+.edition-dot {color:#ffb389}
+.hero .studio-intro {font-size:1.08rem;line-height:1.45;color:#e2ece4;max-width:32em;margin:.85em 0 1.3em}
+.studio-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.3rem}
+.studio-actions a {color:#f3f5e9;text-underline-offset:.3em;font-weight:700}
+.studio-actions .hero-cta,.studio-actions .hero-cta:hover {background:#ffc59f;color:#24332e;border:1px solid #ffc59f;border-radius:7px;box-shadow:none;padding:10px 16px;text-decoration:none}
+.studio-hero .cds {margin:24px 0 0;padding-top:14px;border-top:1px solid #51736a;gap:18px}
+.studio-hero .cd {padding:0;background:none;border:0;border-radius:0;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:.35em;flex:0 1 auto}
+.studio-hero .cd b {font:700 1.12rem/1.2 'Bricolage Grotesque',system-ui;color:#ffcfaa}
+.studio-hero .cd span,.studio-hero .cd small {font-size:.84rem;color:#e4eee5;opacity:1;margin:0}
+.studio-hero .cd small {grid-column:1/-1;color:#bfd2c7}
+.studio-feature {display:block;position:relative;min-width:0;overflow:hidden;background:#164c49;color:#fffdf1;text-decoration:none}
+.studio-feature img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;transition:transform .3s ease}
+.studio-feature:hover img {transform:scale(1.025)}
+.studio-feature::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,29,28,.96),rgba(7,29,28,.76) 13%,transparent 48%);pointer-events:none}
+.feature-caption,.feature-open {position:absolute;bottom:24px;z-index:1}
+.feature-caption {left:24px;right:65px}
+.feature-caption small {display:block;color:#d1eddd}
+.feature-caption strong {display:block;font:700 clamp(1.28rem,2.35vw,1.9rem)/1.12 'Bricolage Grotesque',sans-serif;margin-top:.3em}
+.feature-open,.paper-open {display:grid;place-items:center;font:400 1.35rem/1 system-ui;border-radius:50%;width:35px;height:35px}
+.feature-open {right:20px;background:#eaf4e7;color:#18423c}
+.studio-hero :focus-visible {outline:3px solid white;outline-offset:-3px}
+.paper-choice>h2,.home .deco,.home .phead h2 {letter-spacing:-.035em}
+.paper-choice>h2 {margin:1.25em 0 .6em;font-size:1.65rem}
+.paper-options {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sp-1 {--paper-bg:#d7ece0;--paper-ink:#173c35;--paper-rule:#80aa92}
+.sp-2 {--paper-bg:#ffe3cf;--paper-ink:#4c332a;--paper-rule:#c49b81}
+.studio-paper,.paper-cover {position:relative;background:var(--paper-bg);color:var(--paper-ink);border-radius:12px;border:1px solid var(--paper-rule)}
+.studio-paper {display:grid;align-content:start;gap:4px;text-decoration:none;padding:18px 60px 18px 22px}
+.paper-id {display:block;text-transform:uppercase;color:inherit}
+.studio-paper strong {font:750 clamp(1.15rem,2vw,1.55rem)/1.16 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em}
+.paper-scope {font-size:.94rem}
+.paper-open {right:15px;top:18px;border:1px solid var(--paper-rule)}
+.studio-paper:hover strong,.studio-feature:hover strong {text-decoration:underline;text-underline-offset:.15em}
+.study-record {display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 8px;font-size:.92rem}
+.home .deco::after,.home .phead h2::after {display:none}
+.paper-overview {max-width:880px}
+.paper-cover {padding:clamp(18px,4vw,32px);margin:.4em 0 1.1em}
+.paper-cover .paper-id {margin:0 0 10px}
+.paper-cover h1 {font:800 clamp(2.6rem,5.8vw,4.4rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.06em;color:inherit;margin:0}
+.paper-cover .cover-title {font:700 1.45rem/1.2 'Bricolage Grotesque',sans-serif;margin:.5em 0 .25em}
+.paper-facts {margin:1em 0 0;border-top:1px solid var(--paper-rule);padding:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 26px}
+.paper-facts dt {font-size:.83em}
+.paper-facts dd {font-weight:700;margin:0}
+.worked-case {background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:1em 0 1.5em;color:var(--ink)}
+.case-brief,.case-method,.case-try {padding:clamp(17px,3.1vw,27px)}
+.case-brief {background:var(--surface2);border-bottom:1px solid var(--line);border-top:5px solid var(--d-bar)}
+.case-brief .case-kind {color:var(--muted);margin:0 0 .75em;text-transform:uppercase}
+.case-brief h2 {font-size:clamp(1.55rem,3.4vw,2.22rem);line-height:1.12;margin:0 0 .4em}
+.worked-case p,.worked-case li {max-width:65ch}
+.worked-case p:last-child {margin-bottom:0}
+.worked-case h3 {font:700 1.18rem/1.2 var(--f-body);margin:0 0 .65em}
+.case-method ol {margin:0;padding-left:1.65em}
+.case-method li {padding-left:.35em}
+.case-method li+li {margin-top:.6em}
+.case-method li::marker {font-weight:700;color:var(--accent)}
+.case-try {border-top:1px solid var(--line);background:var(--surface2)}
+.case-try details {border-top:1px solid var(--line);margin:0}
+.case-try summary {font-weight:700;color:var(--accent);cursor:pointer;padding:11px 0 5px}
+.case-try details p {margin-top:.5em}
+@media (prefers-reduced-motion:reduce) {.studio-feature img {transition:none}}
+@media (max-width:720px) {
+  .studio-hero {grid-template-columns:1fr}
+  .studio-feature {height:clamp(155px,38vw,235px)}
+  .studio-feature img {object-position:50% 48%}
+  .studio-lead {padding:24px}
+  .studio-hero h1 {font-size:clamp(2.55rem,8.7vw,3.75rem)}
+  .feature-caption,.feature-open {bottom:15px}
+  .feature-caption {left:20px}
+  .paper-options {gap:10px}
+}
+@media (max-width:540px) {
+  .paper-options {grid-template-columns:1fr}
+  .studio-hero {margin-top:12px;border-radius:14px}
+  .studio-lead {padding:20px}
+  .studio-hero .cds {margin-top:16px;gap:12px}
+  .hero .studio-kicker {margin-bottom:1em}
+  .topbar .in {gap:0 5px;justify-content:space-between}
+  .topbar .brand {font-size:.94rem;gap:5px}
+  .brand::before {display:none}
+  .topbar .nav {max-width:100%;flex-wrap:wrap}
+  .topbar .nav a {padding-inline:5px}
+}
+.paper-open {position:absolute}
+.feature-open::before,.paper-open::before {content:'';display:block;width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
+.case-try summary {color:var(--ink);text-decoration:underline;text-underline-offset:.23em}
+:root[data-district="transit"] .chip.hue {color:var(--ink)}
+.area-directory {max-width:860px}
+.area-directory .toplist {display:grid;gap:9px}
+.area-directory .toplist li {border:1px solid var(--line);border-radius:9px;background:var(--surface);overflow:hidden}
+.area-directory .toplist li a {padding:13px 15px;border:0}
+.area-directory .lesson-preview {display:block;font-weight:400;color:var(--ink);font-size:.98rem;margin:.25em 0}
+.area-directory .toplist .sub {font-size:.82rem}
+.home-paths {margin:24px 0 0;border-top:1px solid var(--line);padding:10px 0;display:flex;gap:4px 26px;flex-wrap:wrap}
+.home-paths a {display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:.25em}
+.home-credit {color:var(--muted);font-size:.85rem;margin:22px 0 0}
+.topic-directory,.revision-tools {max-width:860px}
+.topic-search {display:block;font-weight:700;margin-top:18px}
+.topic-directory .search {margin-top:5px}
+.tool-group {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:12px 0}
+.tool-group summary {cursor:pointer;font-weight:700;padding:15px 0}
+.tool-group[open]>summary {border-bottom:1px solid var(--line);margin-bottom:12px}
+.tool-group[open] {padding-bottom:15px}
+.tool-links {list-style:none;margin:0;padding:0}
+.tool-links a {display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.22em}
+@media(max-width:540px){.home-paths {display:grid;gap:0;margin-top:15px}}
 
 </style>
 </head>
@@ -2701,7 +2839,7 @@ T("3.1", "Impact of digital technologies", {
     ],
     [
       "Digital inclusion",
-      "Ensuring fair access to digital services: suitable technology, connectivity, following codes of best practice and public sector accessibility regulations."
+      "Removing barriers to online services through affordable access, appropriate devices and accessible design."
     ],
     [
       "End user characteristics",
@@ -3055,7 +3193,7 @@ T("4.1", "Legislation", {
   "terms": [
     [
       "Health and Safety at Work Act",
-      "Employers must provide a safe working environment, make sure staff are properly trained, provide adequate welfare, and give information, instruction and supervision."
+      "Employers must provide a safe working environment, make sure staff are properly trained, provide adequate welfare, and explain hazards, show staff how to work safely and supervise their work."
     ],
     [
       "Display screen equipment",
@@ -3158,7 +3296,7 @@ T("4.1", "Legislation", {
     "pairs": [
       [
         "Health and Safety at Work Act",
-        "Employers must provide a safe working environment, make sure staff are properly trained, provide adequate welfare, and give information, instruction and supervision."
+        "Employers must provide a safe working environment, make sure staff are properly trained, provide adequate welfare, and explain hazards, show staff how to work safely and supervise their work."
       ],
       [
         "Display screen equipment",
@@ -3514,7 +3652,7 @@ T("5.2", "Digital value to organisations", {
     ],
     [
       "Research, design and development",
-      "Provision of unique products and services."
+      "Designing an offer that customers cannot get elsewhere."
     ],
     [
       "Human Resources",
@@ -3636,7 +3774,7 @@ T("5.2", "Digital value to organisations", {
   }
 ]);
 
-T("5.3", "Risk to organisations of using digital systems", {
+T("5.3", "Business risks of digital systems", {
   "sum": "The risks organisations face when they rely on digital systems and the impacts if those risks happen.",
   "terms": [
     [
@@ -4791,7 +4929,7 @@ T("6.5", "Data formats", {
   }
 ]);
 
-T("6.6", "Structures for storing data", {
+T("6.6", "Choosing a data storage structure", {
   "sum": "How data is organised for storage: metadata, file-based, directory-based and hierarchy-based structures.",
   "terms": [
     [
@@ -6752,7 +6890,7 @@ T("7.6", "Resilient digital environments", {
     ],
     [
       "Software updates",
-      "Planned updates and upgrades, and patches released in response to new vulnerabilities."
+      "Scheduled upgrades and urgent patches for newly discovered weaknesses."
     ],
     [
       "Hardware replacement",
@@ -7763,7 +7901,7 @@ T("8.3", "Threat mitigation", {
   }
 ]);
 
-T("8.4", "Interrelationship of components required for effective security", {
+T("8.4", "How security controls work together", {
   "sum": "How confidentiality, integrity and availability depend on each other, and how identification, authentication, authorisation and accountability work together.",
   "terms": [
     [
@@ -8707,7 +8845,7 @@ X({
   "topic": "8.1",
   "marks": 3,
   "cmd": "Explain",
-  "q": "A software company's source code for a new product has been leaked. Explain with additional justification one impact on the company.",
+  "q": "A software company's source code for a new product has been leaked. Explain one consequence for the company. Develop your reasoning with a further link.",
   "pts": [
     "Competitors could copy the product (1)",
     "because the source code shows how it works (1)",
@@ -8880,227 +9018,77 @@ const LEVELS = [
     "d": "Connect the important effects across the case. For an evaluation, weigh their importance and support the final decision."
   }
 ];
+// DSD specimen question parts. Each part has one credited area and one linked revision topic.
+function samplePart(part, marks, area, topic, command, note) {
+  return { part, marks, area, topic, command, note };
+}
 const SAM1 = [
-  [
-    "1",
-    "1",
-    "Give",
-    "Remainder operator",
-    "2.4"
-  ],
-  [
-    "2",
-    "1",
-    "Give",
-    "Flowchart notation",
-    "1.2"
-  ],
-  [
-    "3",
-    "1",
-    "Give",
-    "Investigating a cause",
-    "1.3"
-  ],
-  [
-    "4",
-    "2",
-    "Explain",
-    "Access needs and age",
-    "3.1"
-  ],
-  [
-    "5",
-    "2",
-    "Explain",
-    "Choosing a design approach",
-    "1.3"
-  ],
-  [
-    "6",
-    "4",
-    "Explain",
-    "Acceptance and interface tests",
-    "2.12"
-  ],
-  [
-    "7",
-    "4",
-    "Explain",
-    "Selecting relevant details",
-    "1.1"
-  ],
-  [
-    "8",
-    "4",
-    "Describe",
-    "Bubble sort operations",
-    "2.11"
-  ],
-  [
-    "9",
-    "2",
-    "Explain",
-    "Variable scope",
-    "2.2"
-  ],
-  [
-    "10",
-    "3",
-    "Explain with additional justification",
-    "Resources used in technology",
-    "3.1"
-  ],
-  [
-    "11",
-    "6",
-    "Discuss",
-    "Random identifiers and processing time",
-    "2.11"
-  ],
-  [
-    "12",
-    "8",
-    "Give / Write / Identify / Explain",
-    "Professional practice, conditions and loops",
-    "4.2 / 2.4 / 2.6"
-  ],
-  [
-    "13",
-    "11",
-    "Explain / Write / Draw",
-    "Flowchart design and fixing file processing",
-    "1.2 / 2.5 / 2.10"
-  ],
-  [
-    "14",
-    "14",
-    "Complete / Explain / Evaluate",
-    "Test plan, iteration and acceptable use",
-    "2.12 / 2.6 / 4.2"
-  ],
-  [
-    "15",
-    "15",
-    "Write / Evaluate",
-    "Merging arrays and workplace monitoring",
-    "2.11 / 3.1"
-  ],
-  [
-    "16",
-    "12",
-    "Evaluate",
-    "Comparing programs against requirements",
-    "2.9"
-  ]
+  samplePart("1", 1, 2, "2.4", "Give", "Remainder after division"),
+  samplePart("2", 1, 1, "1.2", "Give", "Recognising a flowchart symbol"),
+  samplePart("3", 1, 1, "1.3", "Give", "Tracing the cause of a fault"),
+  samplePart("4", 2, 3, "3.1", "Explain", "Age and access barriers"),
+  samplePart("5", 2, 1, "1.3", "Explain", "Choosing how to break down a problem"),
+  samplePart("6a", 2, 2, "2.12", "Explain", "User acceptance checks"),
+  samplePart("6b", 2, 2, "2.12", "Explain", "Testing component interfaces"),
+  samplePart("7", 4, 1, "1.1", "Explain", "Applying abstraction"),
+  samplePart("8", 4, 2, "2.11", "Describe", "Passes through a bubble sort"),
+  samplePart("9", 2, 2, "2.2", "Explain", "Where a variable is visible"),
+  samplePart("10", 3, 3, "3.1", "Explain", "Scarce materials and device prices"),
+  samplePart("11", 6, 2, "2.11", "Discuss", "Identifier collisions and search time"),
+  samplePart("12a", 1, 4, "4.2", "Give", "Professional conduct and work quality"),
+  samplePart("12b", 3, 2, "2.4", "Write", "Combining comparisons to detect non-digits"),
+  samplePart("12c(i)", 1, 2, "2.6", "Identify", "First branch condition reached"),
+  samplePart("12c(ii)", 1, 2, "2.6", "Identify", "Next branch condition reached"),
+  samplePart("12d", 2, 2, "2.6", "Explain", "When a loop runs zero times"),
+  samplePart("13a", 2, 1, "1.2", "Explain", "Planning with a flowchart"),
+  samplePart("13b(i)", 1, 2, "2.10", "Write", "Repairing a list entry"),
+  samplePart("13b(ii)", 1, 2, "2.10", "Write", "Removing a trailing delimiter"),
+  samplePart("13b(iii)", 1, 2, "2.10", "Write", "Restoring a line break"),
+  samplePart("13c", 6, 1, "1.2", "Draw", "Flowchart for validating inputs and calculating profit"),
+  samplePart("14a", 3, 2, "2.12", "Complete", "Ordering test-planning steps"),
+  samplePart("14b", 2, 2, "2.6", "Explain", "Iteration over departments"),
+  samplePart("14c", 9, 4, "4.2", "Evaluate", "Acceptable use and private work"),
+  samplePart("15a", 6, 2, "2.11", "Write", "Finishing an array merge"),
+  samplePart("15b", 9, 3, "3.1", "Evaluate", "Workplace monitoring and productivity"),
+  samplePart("16", 12, 2, "2.9", "Evaluate", "Comparing two implementations against use cases"),
 ];
 const SAM2 = [
-  [
-    "1",
-    "2",
-    "State",
-    "Confidential access details",
-    "8.1"
-  ],
-  [
-    "2",
-    "2",
-    "State",
-    "Characteristics of big data",
-    "6.7"
-  ],
-  [
-    "3",
-    "2",
-    "Explain",
-    "Digital support for sales",
-    "5.2"
-  ],
-  [
-    "4",
-    "2",
-    "Explain",
-    "Biometric identification",
-    "8.4"
-  ],
-  [
-    "5",
-    "2",
-    "Explain",
-    "Representing data visually",
-    "6.9"
-  ],
-  [
-    "6",
-    "4",
-    "Explain",
-    "Password manager benefits",
-    "8.3"
-  ],
-  [
-    "7",
-    "4",
-    "Explain",
-    "Editor tools for programmers",
-    "7.2"
-  ],
-  [
-    "8",
-    "2",
-    "Explain",
-    "Separating network traffic",
-    "8.3"
-  ],
-  [
-    "9",
-    "4",
-    "Explain",
-    "Development time and feasibility",
-    "5.4"
-  ],
-  [
-    "10",
-    "6",
-    "Discuss",
-    "Access to a hospital server",
-    "8.1 / 8.2 / 8.3"
-  ],
-  [
-    "11",
-    "8",
-    "State / Explain",
-    "Business models, change, data types and version control",
-    "5.1 / 5.4 / 6.4"
-  ],
-  [
-    "12",
-    "11",
-    "Explain / Draw",
-    "Data entry, related tables and sales information",
-    "6.8 / 6.10 / 6.9 / 6.1"
-  ],
-  [
-    "13",
-    "13",
-    "Describe / Explain / Evaluate",
-    "Authentication and a proposed upgrade",
-    "8.4 / 5.3 / 7.1"
-  ],
-  [
-    "14",
-    "16",
-    "Give / Explain / Evaluate",
-    "Privacy, data format and cloud migration",
-    "8.1 / 6.5 / 7.5"
-  ],
-  [
-    "15",
-    "12",
-    "Evaluate",
-    "Network options for a bank",
-    "7.3 / 8.2"
-  ]
+  samplePart("1", 2, 8, "8.1", "State", "Confidential login details"),
+  samplePart("2", 2, 6, "6.7", "State", "Properties of big data"),
+  samplePart("3", 2, 5, "5.2", "Explain", "Digital tools for marketing"),
+  samplePart("4", 2, 8, "8.4", "Explain", "Benefits of biometric checks"),
+  samplePart("5", 2, 6, "6.9", "Explain", "Ways to present data"),
+  samplePart("6", 4, 8, "8.3", "Explain", "Benefits of a password manager"),
+  samplePart("7", 4, 7, "7.2", "Explain", "Code editor features"),
+  samplePart("8", 2, 8, "8.3", "Explain", "Reasons to segregate a network"),
+  samplePart("9", 4, 5, "5.4", "Explain", "Allowing time for testing and feedback"),
+  samplePart("10", 6, 8, "8.2", "Discuss", "Remote hospital access and security exposure"),
+  samplePart("11a", 2, 5, "5.1", "State", "Types of business model"),
+  samplePart("11b", 2, 5, "5.4", "Explain", "Adapting to a local demand peak"),
+  samplePart("11c", 2, 6, "6.4", "Explain", "Storing a decimal total"),
+  samplePart("11d", 2, 5, "5.4", "Explain", "Version control across time zones"),
+  samplePart("12a", 2, 6, "6.8", "Explain", "Errors during telephone data entry"),
+  samplePart("12b", 5, 6, "6.10", "Draw", "Modelling entities and relationships"),
+  samplePart("12c", 2, 6, "6.9", "Explain", "Choosing a tabular display"),
+  samplePart("12d", 2, 6, "6.1", "Explain", "Using customer spending patterns"),
+  samplePart("13a", 2, 8, "8.3", "Describe", "Verifying a second factor"),
+  samplePart("13b", 2, 5, "5.3", "Explain", "Risks from changing production schedules"),
+  samplePart("13c", 9, 5, "5.2", "Evaluate", "Business case for a factory upgrade"),
+  samplePart("14a", 1, 8, "8.1", "Give", "Protecting client details"),
+  samplePart("14b", 3, 6, "6.5", "Explain", "Choosing a variable-field file format"),
+  samplePart("14c", 3, 5, "5.3", "Explain", "Service impact of inaccessible medical records"),
+  samplePart("14d", 9, 7, "7.5", "Evaluate", "Suitability of a hosted service"),
+  samplePart("15", 12, 7, "7.3", "Evaluate", "Comparing two branch network designs"),
 ];
+
+const samplePapers = { 1: SAM1, 2: SAM2 };
+function sampleAreaMarks(paper) {
+  const totals = {};
+  for (const { area, marks } of samplePapers[paper]) {
+    totals[area] = (totals[area] || 0) + marks;
+  }
+  return totals;
+}
 
 // Content is released by area.
 
@@ -9602,7 +9590,7 @@ DIAG.packs = () => {
   let art=txt(175,19,'23 passengers, six seats per vehicle','d-t d-b');
   for(let r=0;r<4;r++){
     art+=txt(58,56+r*33,'Vehicle '+(r+1),'d-t d-small');
-    for(let c=0;c<6;c++) art+= rect(117+c*32,45+r*33,23,21,(r===3 && c===5)?'':'1',(r===3 && c===5)?'d-empty':'c2',4);
+    for(let c=0;c<6;c++) art+= rect(117+c*32,45+r*33,23,21,(r===3 && c===5)?'':String(r*6+c+1),(r===3 && c===5)?'d-empty':'c2',4);
   }
   art+=txt(176,190,'Three full vehicles and five more passengers','d-t d-small');
   return svg(350,208,art,'Four rows of six seats. The first three are full. The fourth contains five passengers and one unused seat.');
@@ -12669,7 +12657,7 @@ R("6.7", [
   },
   {
     "t": "g",
-    "q": "State the three factors that affect how data is maintained.",
+    "q": "Which three factors influence data maintenance?",
     "groups": [
       [
         "time"
@@ -14900,7 +14888,7 @@ R("8.4", [
   {
     "t": "e",
     "q": "Explain why data integrity improves confidentiality.",
-    "point": "It ensures the data has not been tampered with",
+    "point": "It confirms that nobody has altered the data",
     "reason": "so only authorised changes are made and the data can be trusted.",
     "n": 2
   }
@@ -16305,7 +16293,7 @@ MOCKS[2] = {
               "marks": 3,
               "cmd": "Explain with additional justification",
               "topic": "5.3",
-              "q": "Explain with additional justification one impact on the firm of a ransomware attack.",
+              "q": "Explain one consequence of ransomware for this firm. Extend your reasoning by a further step.",
               "pts": [
                 "Case files could not be accessed (1)",
                 "because the ransomware has encrypted them (1)",
@@ -16868,6 +16856,460 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
 
 // Content is released by area.
 
+// Original teaching examples, indexed by the existing Core topic IDs.
+const WORKED_CASES = {
+  "1.1": {
+    "title": "How would you split up a locker app?",
+    "situation": "A student needs to collect a laptop from a locker. The team has written one requirement: let the right person open the right door.",
+    "steps": [
+      "Split the job into checking the booking, finding the locker and releasing the latch. Each job now has an outcome you can test.",
+      "Pass the approved locker number into the release routine. The latch does not need the student's timetable to do its job."
+    ],
+    "question": "Which detail would the reminder message need that the latch can ignore?",
+    "answer": "The collection deadline. It belongs in the reminder so the student knows when to visit, but the latch only needs an authorised release signal."
+  },
+  "1.2": {
+    "title": "At which booking does the counter change?",
+    "situation": "A theatre counts bookings for four or more people. The first three group sizes are 2, 4 and 6.",
+    "steps": [
+      "Start the count at zero. The first size is below four, so the count stays at zero.",
+      "Four meets the threshold exactly. Six also qualifies. The count after each pass is 0, 1, 2."
+    ],
+    "question": "What would change if the condition used greater than four?",
+    "answer": "The group of four would be skipped. Only six qualifies, so the final count would be one."
+  },
+  "1.3": {
+    "title": "Why does the same delivery appear twice?",
+    "situation": "A warehouse app records duplicates. Staff say it happens at the loading bay, where the connection sometimes drops.",
+    "steps": [
+      "Follow one delivery through the logs. It was saved at 10:02, but the handheld never received confirmation.",
+      "Repeat the interruption with a test delivery. Two records with the same delivery reference point to a retry being treated as a new delivery."
+    ],
+    "question": "What evidence would distinguish this from a worker scanning twice?",
+    "answer": "Compare the scan events with the save attempts. One scan followed by two attempts would support the retry explanation."
+  },
+  "2.1": {
+    "title": "Why does a membership number lose its first zero?",
+    "situation": "A swimming club imports member 0047. The next screen displays 47, so a search for the printed number fails.",
+    "steps": [
+      "Decide what the value means. Staff use the number as a label and never add it to another membership number.",
+      "Store '0047' as text. Store the number of visits as an integer so the program can add one on entry."
+    ],
+    "question": "How should the system represent a member's yes-or-no consent choice?",
+    "answer": "A Boolean can hold the two permitted states. If a missing answer matters, record that separately from a refusal."
+  },
+  "2.2": {
+    "title": "Why are two customers seeing the same basket total?",
+    "situation": "An ordering app keeps a single running total where every customer's checkout code can reach it.",
+    "steps": [
+      "Trace two purchases. Sam adds £8 and Jo adds £5. A shared total now reads £13 even though neither basket costs £13.",
+      "Give each basket its own total. Keep a fixed delivery charge separate from the values that change as items are added."
+    ],
+    "question": "Should the total inside a receipt calculation survive for the next customer?",
+    "answer": "No. Pass in that customer's basket and return its total. Reusing a previous total could overcharge the next customer."
+  },
+  "2.3": {
+    "title": "Which collection makes this lookup easier?",
+    "situation": "A booking app must show customers in arrival order and find a price by seat code.",
+    "steps": [
+      "Put arrivals in a list. Adding a name at the end keeps the order visible and the first arrival remains at index zero.",
+      "Use a dictionary for seat prices. Looking up 'B4' expresses which seat you want without knowing its position in a list."
+    ],
+    "question": "Two customers have the same name. What should identify their bookings in a dictionary?",
+    "answer": "Use a unique booking reference as the key. A repeated name could otherwise replace an earlier entry."
+  },
+  "2.4": {
+    "title": "How many full trays can the bakery pack?",
+    "situation": "A bakery has 29 rolls. Each delivery tray holds six. The kitchen display must show full trays and loose rolls.",
+    "steps": [
+      "Divide 29 by 6 using whole-number division. Four complete trays use 24 rolls.",
+      "Use the remainder to find the five rolls still on the bench. In Python these operations are // and %."
+    ],
+    "question": "The next batch has 36 rolls. What should the two displays show?",
+    "answer": "Six complete trays and zero loose rolls, since six divides 36 exactly."
+  },
+  "2.5": {
+    "title": "Why did yesterday's entries disappear?",
+    "situation": "A caretaker adds each room inspection to a text log. After today's inspection the file contains just one row.",
+    "steps": [
+      "Read the previous file first to establish the starting state. It contained two inspections.",
+      "Opening the file in write mode replaced those entries. Use append mode and end the new entry with a line break to keep the inspections separate."
+    ],
+    "question": "When would opening an existing file in write mode make sense?",
+    "answer": "When deliberately replacing the whole file, for example when rebuilding today's summary from a separate, retained inspection log."
+  },
+  "2.6": {
+    "title": "When should the booking system stop offering seats?",
+    "situation": "Five places remain on a trip. The next two groups request three seats each.",
+    "steps": [
+      "Start with five. The first request fits, so accept it and subtract three. Two places remain.",
+      "Test the second request against the new value. Three exceeds two, so decline it and leave two places available."
+    ],
+    "question": "A group now asks for exactly two. What should happen?",
+    "answer": "Accept the group and reduce the remaining count to zero. The test must allow a request equal to the available places."
+  },
+  "2.7": {
+    "title": "Why does a printed total disappear in the next calculation?",
+    "situation": "A function adds a £2 fee to a £7 ticket. It prints 9, but the caller still needs the number for a receipt.",
+    "steps": [
+      "Distinguish the two jobs. Printing displays a value. Returning a value gives it back to the caller.",
+      "Return 9 from the fee function, store it in the caller and let the receipt routine decide how to display it."
+    ],
+    "question": "What should a price function return for two £4 tickets with one £2 booking fee?",
+    "answer": "Return the numeric value 10. Formatting it as £10.00 belongs in the output step."
+  },
+  "2.8": {
+    "title": "Does a valid room number mean the room is free?",
+    "situation": "A booking form allows room numbers from 1 to 20. A student types 12.",
+    "steps": [
+      "Check that the input represents a whole number, then check its range. Room 12 passes both checks.",
+      "Look up availability separately. A correctly formed room number could already be booked."
+    ],
+    "question": "Which entries would you use to test the two edges of the range?",
+    "answer": "Use 0 and 1 at the lower edge, then 20 and 21 at the upper edge. Only 1 and 20 should pass."
+  },
+  "2.9": {
+    "title": "Which version will the next developer understand?",
+    "situation": "Two fee calculators produce £12 for the same basket. One uses x and y throughout; the other names the ticket price and quantity.",
+    "steps": [
+      "Read each version as if the fee rule had just changed. Descriptive names reveal which value is the price and which is the count.",
+      "Separate the fee calculation from the receipt display. Test the calculation with known inputs before changing the output layout."
+    ],
+    "question": "What would make a comment in this function worth keeping?",
+    "answer": "Explain why a booking fee is applied once per order. That business rule is harder to infer than the arithmetic itself."
+  },
+  "2.10": {
+    "title": "How do you find a fault that appears only at zero?",
+    "situation": "A stock screen correctly shows one remaining item. Selling it leaves the display saying one.",
+    "steps": [
+      "Reproduce the smallest failing case: start with one item and sell one. Record the expected zero alongside the actual one.",
+      "Inspect the update condition. If the screen refreshes only for totals above zero, the calculation can be correct while the display stays stale."
+    ],
+    "question": "What small regression test would catch this fault after repair?",
+    "answer": "Sell the final item and assert that both stored stock and displayed stock equal zero."
+  },
+  "2.11": {
+    "title": "Which search needs fewer inspections?",
+    "situation": "A sorted shelf list contains 4, 9, 15, 21, 28, 36 and 42. You want 36.",
+    "steps": [
+      "A linear search starts at 4 and checks each value in turn. It reaches 36 on its sixth inspection.",
+      "A binary search starts with 21. Since 36 is larger, keep the upper half. Its middle value is 36, found on inspection two."
+    ],
+    "question": "Would the same binary search be reliable after somebody shuffled the list?",
+    "answer": "No. Discarding half relies on the values being ordered. On a shuffled list the discarded half could contain the target."
+  },
+  "2.12": {
+    "title": "Which test catches a one-day age error?",
+    "situation": "A booking rule admits visitors aged 16 or over. The first implementation accepts only ages above 16.",
+    "steps": [
+      "Write expected outcomes before running the code: 15 should fail, 16 and 17 should pass.",
+      "Run those three cases. A failure at 16 with the other two correct points to the comparison at the boundary."
+    ],
+    "question": "Why is a successful test at age 30 insufficient?",
+    "answer": "Both the correct and faulty comparisons accept 30. That input cannot distinguish the two rules."
+  },
+  "3.1": {
+    "title": "Who gets left out by a faster queue?",
+    "situation": "A venue replaces ticket collection with a touchscreen. Most visitors finish faster, but one visitor cannot reach the top row.",
+    "steps": [
+      "Identify who gains and who struggles. Average queue time tells you about speed but hides individual access barriers.",
+      "Move essential controls within reach and retain an assisted collection route. Check whether visitors can complete the whole collection independently."
+    ],
+    "question": "What evidence would show that a redesign helped?",
+    "answer": "Observe visitors completing the same task and record where they need assistance. A shorter average queue alone would miss that barrier."
+  },
+  "3.2": {
+    "title": "Should the maintenance team trust an early warning?",
+    "situation": "A lift sensor flags unusual vibration. The lift still works and an engineer must decide what to inspect.",
+    "steps": [
+      "The sensor supplies measurements. A model compares them with previous patterns and raises a warning when the pattern looks unusual.",
+      "Check the alert against the engineer's inspection. False alarms cost time, while missed faults could take the lift out of service."
+    ],
+    "question": "What should the team record when an alert turns out to be wrong?",
+    "answer": "Keep the measurement, the alert and the inspection outcome together so future evaluations can distinguish false alarms from real faults."
+  },
+  "4.1": {
+    "title": "Does the collection form need a date of birth?",
+    "situation": "A tool library wants an email address for overdue reminders. A developer adds a compulsory date-of-birth field to the same form.",
+    "steps": [
+      "Start with the purpose of each field. The reminder needs a way to contact the borrower. A full date of birth does not help deliver an email.",
+      "Ask what separate purpose would justify that field. With none identified, omit it and test that reminders still work."
+    ],
+    "question": "The team proposes showing borrower emails on a public availability board. What should the board show?",
+    "answer": "Display the tool and when it will be available. Borrower contact details serve the reminder process and add nothing to the public board."
+  },
+  "4.2": {
+    "title": "What should a developer do before using a work laptop for a private job?",
+    "situation": "A developer wants to build a friend's website on the employer's laptop after work.",
+    "steps": [
+      "Check the acceptable-use policy for rules about personal work, software installation and use of company resources.",
+      "If the policy does not cover the request, ask the named manager before starting. Keep the decision so others can apply it consistently."
+    ],
+    "question": "Why could a professional code still matter if the manager gives permission?",
+    "answer": "The developer still has duties such as protecting client information. Permission to use a device does not authorise sharing material from another project."
+  },
+  "5.1": {
+    "title": "Who decides whether a booking change goes ahead?",
+    "situation": "A venue proposes telephone booking alongside its website. Visitors, reception staff and the owner all have a stake.",
+    "steps": [
+      "Separate the interests. Visitors want access, staff need a workable queue and the owner needs to understand the cost.",
+      "Choose evidence for each interest: failed web bookings, call handling time and the likely cost per extra booking."
+    ],
+    "question": "Which stakeholder could best explain why a call takes six minutes?",
+    "answer": "The reception staff who handle the calls can identify the steps that take time. The owner can then use that evidence in the cost decision."
+  },
+  "5.2": {
+    "title": "How does a stock alert lead to an extra sale?",
+    "situation": "A sports shop often runs out of a popular shirt size. Its new till sends the buyer a low-stock alert.",
+    "steps": [
+      "Follow the event. A sale reduces the recorded stock below ten. The alert tells the buyer which size needs reordering.",
+      "A timely delivery keeps that size on the shelf. The benefit is a sale the shop might have lost, provided the buyer acts and the supplier can deliver."
+    ],
+    "question": "A repair shop now texts customers when bikes are ready. Explain one benefit beyond sending a message.",
+    "answer": "Earlier collection frees space on the workshop floor. The shop can take in another repair sooner if storage was limiting its capacity."
+  },
+  "5.3": {
+    "title": "What does an unavailable record mean for a customer?",
+    "situation": "A repairs desk can take calls, but its job database is offline for an hour.",
+    "steps": [
+      "Trace a real request: a customer asks when to collect a bike. Staff can answer the phone but cannot see whether the work is signed off.",
+      "The customer may make an unnecessary journey. A temporary list of confirmed collections could reduce that impact if kept accurate."
+    ],
+    "question": "Why would counting failed logins give an incomplete account of the damage?",
+    "answer": "It measures a symptom. Also track delays, repeat visits and staff time spent reconstructing job status."
+  },
+  "5.4": {
+    "title": "How small should the first rollout be?",
+    "situation": "Three branches share a till system. A replacement changes how refunds are entered.",
+    "steps": [
+      "Pilot the change in one branch. Record successful refunds, training questions and discrepancies while the old process is still available elsewhere.",
+      "Set a rollback trigger before launch. If totals stop reconciling, pause, retain the transactions and investigate before expanding."
+    ],
+    "question": "Why keep a record of the version used at each branch?",
+    "answer": "A fault report can be tied to the exact release. The team can identify which branches need a fix or rollback."
+  },
+  "6.1": {
+    "title": "When does a count become useful information?",
+    "situation": "A café records 72 drinks sold between noon and 1 pm on Friday.",
+    "steps": [
+      "Give the raw count context: the same hour on the previous three Fridays averaged 48 drinks. This Friday was busier by 24.",
+      "Check possible explanations before changing the rota. A one-off event outside the café could account for the increase."
+    ],
+    "question": "What extra observation would support adding a regular Friday shift?",
+    "answer": "A repeated increase on comparable Fridays, together with queues or slow service, would support the staffing change."
+  },
+  "6.2": {
+    "title": "How can two labels become one reliable category?",
+    "situation": "A dispatch file contains Sheffield, SHEFFIELD and a value with a trailing space. A report treats them as different destinations.",
+    "steps": [
+      "Keep a copy of the original values. Trim unwanted spaces and apply one agreed capitalisation rule to a reporting column.",
+      "Group by the cleaned column and check that the total parcel count is unchanged. Only the number of destination groups should fall."
+    ],
+    "question": "Should two similar-looking street names be merged automatically?",
+    "answer": "No. They could be different streets. Flag them for checking against an authoritative address list."
+  },
+  "6.3": {
+    "title": "Which facts can be counted and which can be measured?",
+    "situation": "A support dashboard records the number of calls and the time spent on each call.",
+    "steps": [
+      "Call count changes in whole steps, so it is discrete. Duration can take intermediate values even if the display rounds it to seconds.",
+      "The reason for a call is a category. Adding category codes together would produce a number with no meaningful interpretation."
+    ],
+    "question": "If call duration is displayed in whole minutes, does the underlying duration become discrete?",
+    "answer": "The recorded values are rounded to steps, but time itself is measured on a continuous scale."
+  },
+  "6.4": {
+    "title": "Which field type preserves the meaning?",
+    "situation": "A parts database holds a quantity of 12, a product code 0012 and a unit price of £1.25.",
+    "steps": [
+      "Use an integer for quantity because staff count whole parts. Keep the code as text so its leading zeros survive.",
+      "For money, choose an exact representation, such as decimal currency or whole pence. An identifier does not need arithmetic."
+    ],
+    "question": "A telephone number starts with zero. Which type would you choose?",
+    "answer": "Use text. The zero and any international prefix are part of the identifier, and adding telephone numbers serves no purpose."
+  },
+  "6.5": {
+    "title": "Will the recipient read the same values?",
+    "situation": "A venue exports two columns: an act's name and the fee. One name contains a comma.",
+    "steps": [
+      "CSV works for a flat table, but a comma inside a value needs quoting. Test the export with that awkward name.",
+      "Import it again and check the column count and fee. A file that merely opens can still place values in the wrong fields."
+    ],
+    "question": "What might make JSON a better fit for another export?",
+    "answer": "If each act has a different number of tour dates, an array can keep those dates together within the act's record."
+  },
+  "6.6": {
+    "title": "Where should a shared booking record live?",
+    "situation": "Two receptionists book rooms at the same time. Separate spreadsheet copies can each show the same slot as free.",
+    "steps": [
+      "Keep one authoritative set of bookings. A database can represent rooms and reservations separately and link each reservation to a room.",
+      "Enforce the rule against duplicate reservations when saving. Showing an available slot earlier does not guarantee it is still available."
+    ],
+    "question": "Why would a nightly file merge leave a problem?",
+    "answer": "Both customers could receive confirmation before the clash is found. The check needs to operate at booking time."
+  },
+  "6.7": {
+    "title": "Why does a dashboard struggle during a festival?",
+    "situation": "Ticket scans arrive slowly during the day and then thousands arrive in a short burst before the headline act.",
+    "steps": [
+      "Separate volume from velocity. Total scans affect storage; the arrival rate determines whether the live queue can keep up.",
+      "Use the timestamp of the last processed scan to check freshness. A dashboard can look healthy while displaying delayed data."
+    ],
+    "question": "Which measurement would tell you the queue is falling behind?",
+    "answer": "Compare the time a scan arrives with the time it is processed. A growing delay shows that processing is losing ground."
+  },
+  "6.8": {
+    "title": "Why does a plausible value pass the wrong check?",
+    "situation": "A customer gives postcode S10 2AB. An operator enters S10 2BA, which still has a plausible shape.",
+    "steps": [
+      "A format check accepts either value. It can catch misplaced character types, but does not establish what the customer said.",
+      "Read the entry back or compare it with the original record. That verification step checks agreement with the source."
+    ],
+    "question": "Would a compulsory-field check catch the transposition?",
+    "answer": "No. Both entries are present. This check answers whether a value was entered, not whether it matches the source."
+  },
+  "6.9": {
+    "title": "Which chart reveals a weekly pattern?",
+    "situation": "A venue has daily attendance figures for six weeks. The manager wants to see whether the weekend peak is growing.",
+    "steps": [
+      "Plot dates in order on the horizontal axis and visitors on the vertical axis. A line makes the recurring rise and fall visible.",
+      "Label the unit and keep the scale consistent across weeks so the size of each peak can be compared fairly."
+    ],
+    "question": "A visitor needs the exact attendance for one date. What would you add?",
+    "answer": "Provide a labelled value or an accompanying table. Estimating the figure from the height of a line is unnecessary work."
+  },
+  "6.10": {
+    "title": "How can one customer make several bookings?",
+    "situation": "A box office is drawing a data model. Repeating a customer's address on every booking makes corrections difficult.",
+    "steps": [
+      "Give each customer a unique identifier. Store the customer's address once in the customer record.",
+      "Put the customer identifier on each booking. Several bookings can now point back to one customer."
+    ],
+    "question": "Two people share a surname. Why is the surname a poor link between the tables?",
+    "answer": "It does not uniquely identify either person. A booking could be attached to the wrong customer."
+  },
+  "6.11": {
+    "title": "What happens when two devices edit the same record?",
+    "situation": "A technician updates a job on a tablet while reception updates it on a desktop. Both opened version 4.",
+    "steps": [
+      "Include the record version with each save. When reception saves first, the stored version advances to 5.",
+      "The tablet still sends version 4. Detect the conflict and show the newer record before deciding how to combine the changes."
+    ],
+    "question": "Why is silently accepting whichever save arrives last risky?",
+    "answer": "It could discard a genuine update. The newest arrival may have been edited from the oldest copy."
+  },
+  "6.12": {
+    "title": "Which tool would turn ticket rows into a daily total?",
+    "situation": "A spreadsheet contains date, ticket type and revenue for every sale. The manager wants one total per date.",
+    "steps": [
+      "Group the records by date in a pivot table and sum revenue. Counting rows would answer how many sales occurred instead.",
+      "Check one day's total against a small manual sum before using the result in a report."
+    ],
+    "question": "Why might a filter showing only adult tickets change the interpretation?",
+    "answer": "The total would describe adult-ticket revenue only. Include that qualification or clear the filter before reporting overall revenue."
+  },
+  "7.1": {
+    "title": "Will more storage speed up this build?",
+    "situation": "A developer's laptop slows down when the editor, browser and test suite are open together.",
+    "steps": [
+      "Check the measurements during the slowdown. Nearly full memory and heavy paging suggest the machine is moving working data to disk.",
+      "Extra RAM may reduce paging. A larger disk adds capacity but does not by itself enlarge working memory."
+    ],
+    "question": "Which observation would instead point towards a processor bottleneck?",
+    "answer": "Sustained high CPU use during the build, with memory available and little paging, would shift attention to processor work."
+  },
+  "7.2": {
+    "title": "Which software tool finds a mistake before release?",
+    "situation": "A developer can type a program in an editor, but the submitted version still fails on one particular input.",
+    "steps": [
+      "Syntax highlighting helps someone read the source. An automated test exercises behaviour by supplying a known input and comparing the result.",
+      "Run a test that reproduces the failure. After the fix, keep that case in the suite so a future change can expose the same fault."
+    ],
+    "question": "Why would passing a syntax check alone be insufficient?",
+    "answer": "A program can be validly written and still calculate the wrong result."
+  },
+  "7.3": {
+    "title": "Why does a small request still feel slow?",
+    "situation": "A branch reports that a customer lookup takes too long. The response contains only a few bytes.",
+    "steps": [
+      "Distinguish bandwidth from latency. A small message can spend most of its time waiting for the round trip.",
+      "Measure repeated lookup times and compare them with transfer times for a large file. This helps identify the dominating delay."
+    ],
+    "question": "Which change might help if one screen makes ten sequential network requests?",
+    "answer": "Combine related requests where practical. Fewer round trips reduce repeated waiting even if the link speed stays the same."
+  },
+  "7.4": {
+    "title": "Why does a test machine affect another team?",
+    "situation": "Two virtual machines share a host. One team starts a memory-heavy test and the other machine slows down.",
+    "steps": [
+      "A virtual machine has its own operating environment, but both guests still draw resources from the same physical machine.",
+      "Check host memory use and each guest's allocation. Adjust the allocation or schedule the large tests separately."
+    ],
+    "question": "Would restoring a guest snapshot repair a failing physical drive?",
+    "answer": "No. A snapshot can restore guest state while the underlying storage remains faulty."
+  },
+  "7.5": {
+    "title": "Which cloud service fits a small bookings team?",
+    "situation": "A venue wants to run its own booking code. Its only developer has little time to maintain servers.",
+    "steps": [
+      "List what must stay under the team's control: the booking rules and application data. Then list what the team would like the provider to maintain.",
+      "A managed application platform can run the team's code while the provider maintains much of the runtime. Check language support, costs and backup arrangements."
+    ],
+    "question": "What could make a ready-made booking service preferable?",
+    "answer": "If its existing features meet the venue's requirements, the team may gain more from avoiding application maintenance than from controlling the code."
+  },
+  "7.6": {
+    "title": "Can the venue really reopen within an hour?",
+    "situation": "A venue promises to resume ticket sales within an hour of losing its main system. Its backup runs nightly.",
+    "steps": [
+      "Separate the two targets: time to resume service and how much recent booking data could be lost.",
+      "Rehearse a restore and time it. Even a 30-minute restore could bring back data nearly a day old after an evening outage."
+    ],
+    "question": "What should the team change if it can lose at most 15 minutes of bookings?",
+    "answer": "Capture recoverable changes at least that frequently and test that they can be replayed alongside the main backup."
+  },
+  "8.1": {
+    "title": "Which information should appear on a support ticket?",
+    "situation": "A customer reports a failed login. A developer wants enough detail to diagnose the incident.",
+    "steps": [
+      "Record when it happened, the account reference and the error category. Those clues help locate the event.",
+      "Keep passwords and recovery codes out of the ticket. Staff reading it do not need the customer's credentials to investigate."
+    ],
+    "question": "What can the support agent ask for if a screenshot contains a recovery code?",
+    "answer": "Request a version with the code covered or ask for the error text alone. Keep only the information needed for diagnosis."
+  },
+  "8.2": {
+    "title": "What is the difference between a weakness and a threat?",
+    "situation": "A former contractor still has an active account for a booking system. The team is assessing the risk.",
+    "steps": [
+      "The lingering permission is a weakness. Someone deliberately using it after the contract ends is a threat scenario.",
+      "Describe the consequence in context: customer records could be viewed without authorisation. Prioritise disabling the account and reviewing access records."
+    ],
+    "question": "Would a strong password alone solve the underlying problem?",
+    "answer": "No. The former contractor may know the password. The account no longer has a valid business purpose."
+  },
+  "8.3": {
+    "title": "Which control reduces the impact of a lost laptop?",
+    "situation": "A technician travels with a laptop that holds customer schedules. The team considers disk encryption and backups.",
+    "steps": [
+      "Encryption protects stored information from someone reading the lost drive without the key. It depends on sound key handling.",
+      "A tested backup addresses a different consequence: it lets the team recover its schedules if the laptop never returns."
+    ],
+    "question": "Why is a backup alone insufficient for this incident?",
+    "answer": "It helps restore availability but leaves the copy on the missing laptop exposed if that copy is unprotected."
+  },
+  "8.4": {
+    "title": "How do controls work together at a service desk?",
+    "situation": "A service desk requires a pass to enter the room and a personal login to change a booking.",
+    "steps": [
+      "The door limits physical access. The login associates an action with an account. Neither control alone covers both situations.",
+      "Restrict each account to its role and keep a record of changes. Staff can then investigate an unexpected edit without giving everyone full access."
+    ],
+    "question": "If a staff member leaves a session open, which gap remains?",
+    "answer": "Another person may act through that session. Locking the screen and using an inactivity timeout reduce that opportunity."
+  }
+};
+
 /* ===== PORTAL APPLICATION ===== */
 (function () {
   'use strict';
@@ -17110,7 +17552,15 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
   function crumbs(list) { return '<div class="crumbs">' + list.map(c => c[1] ? `<a href="${c[1]}">${esc(c[0])}</a><span class="muted">/</span>` : `<span>${esc(c[0])}</span>`).join('') + '</div>'; }
 
   function markBar(paper) {
-    return '<div class="markbar">' + areasIn(paper).map(a => `<a class="seg ${AREAS[a].hue}" style="--n:${topicsIn(a).length};--p:${areaScore(a)}%" href="#/area/${a}" aria-label="Area ${a} ${esc(AREAS[a].name)}, ${areaScore(a)} percent"><span class="fill"></span><span class="n">${a}</span></a>`).join('') + '</div>';
+    const marks = sampleAreaMarks(paper);
+    const boxes = areasIn(paper).map(area => {
+      const { name, hue } = AREAS[area];
+      const score = areaScore(area);
+      const label = `Area ${area} ${name}, ${marks[area]} marks in the sample paper, your score ${score} percent`;
+      return `<a class="seg ${hue}" href="#/area/${area}" style="--marks:${marks[area]};--p:${score}%" aria-label="${esc(label)}"><span class="fill"></span><span class="n">${area}</span><span class="sample-marks" aria-hidden="true">${marks[area]}</span></a>`;
+    });
+    return `<h2>Marks by content area</h2><div class="markbar">${boxes.join('')}</div>
+      <p class="small muted">The lower number is the mark total for that area in Pearson’s Software Development sample paper. Wider boxes mean more sample marks. Use this as a rough guide. Any area on this paper can appear, and its marks can change. The coloured fill shows your own revision score.</p>`;
   }
   function areaList(paper) {
     return '<ul class="arealist">' + areasIn(paper).map(a => `<li class="${AREAS[a].hue}"><a href="#/area/${a}"><span class="dot"></span><span class="nm">${a}. ${esc(AREAS[a].name)}</span><span class="pc">${areaScore(a)}%</span></a></li>`).join('') + '</ul>';
@@ -17120,62 +17570,86 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
     const r = (size - sw) / 2, c = 2 * Math.PI * r, h = size / 2;
     return `<svg class="ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="${sw}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${h} ${h})"/><text x="${h}" y="${h}" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-size="${Math.round(size / 4.2)}" font-weight="800">${p}%</text></svg>`;
   }
-  function heroIllo() {
-    return `<svg viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="ilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient></defs>
-      <rect x="26" y="30" width="136" height="88" rx="10" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
-      <rect x="10" y="118" width="168" height="11" rx="5.5" fill="#fff" fill-opacity=".88"/>
-      <path d="M94 44 l26 10 v20 c0 16 -11 27 -26 33 c-15 -6 -26 -17 -26 -33 v-20z" fill="url(#ilg)"/>
-      <path d="M82 76 l9 9 l17 -19" fill="none" stroke="#5a2bc2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <g transform="translate(144 4) rotate(8)"><rect width="50" height="38" rx="7" fill="#fff" fill-opacity=".94"/><rect x="9" y="21" width="7" height="10" rx="1.5" fill="#1f3fb4"/><rect x="21" y="13" width="7" height="18" rx="1.5" fill="#b4237a"/><rect x="33" y="7" width="7" height="24" rx="1.5" fill="#f2b705"/></g>
-      <g transform="translate(2 56) rotate(-10)"><rect width="44" height="34" rx="7" fill="#fff" fill-opacity=".94"/><circle cx="12" cy="12" r="4" fill="#0b8480"/><rect x="20" y="9.5" width="16" height="5" rx="2.5" fill="#c9cede"/><circle cx="12" cy="24" r="4" fill="none" stroke="#c9cede" stroke-width="2"/><rect x="20" y="21.5" width="16" height="5" rx="2.5" fill="#c9cede"/></g>
-      <path d="M178 64 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffe45c"/><circle cx="34" cy="18" r="4" fill="#ffe45c"/><circle cx="168" cy="108" r="3" fill="#fff" fill-opacity=".8"/></svg>`;
+  const paperOverview = {
+    1: {title: 'Programming and problem solving', scope: 'Algorithms, Python, emerging issues and legislation.'},
+    2: {title: 'Data and digital environments', scope: 'Business, data, infrastructure and security.'}
+  };
+  function paperLink(p) {
+    const paper = paperOverview[p];
+    return `<a class="studio-paper sp-${p}" href="#/paper/${p}"><span class="paper-id">Paper ${p}</span>
+      <strong>${paper.title}</strong><span class="paper-scope">${paper.scope}</span>
+      <span class="paper-open" aria-hidden="true"></span></a>`;
   }
-  const NET = [[20, 30], [70, 60], [130, 25], [180, 70], [240, 40], [300, 80], [360, 30], [390, 120], [330, 160], [260, 140], [200, 190], [140, 150], [80, 200], [30, 150], [110, 260], [220, 250], [300, 230], [370, 260]];
-  const NETL = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 0], [1, 11], [3, 9], [5, 8], [12, 14], [14, 15], [15, 16], [16, 17], [10, 15], [9, 16], [2, 4]];
-  const heroNet = () => `<svg class="hero-net" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#fff" stroke-opacity=".16" stroke-width="1.2">${NETL.map(([a, b]) => `<line x1="${NET[a][0]}" y1="${NET[a][1]}" x2="${NET[b][0]}" y2="${NET[b][1]}"/>`).join('')}</g><g fill="#fff">${NET.map((p, k) => `<circle cx="${p[0]}" cy="${p[1]}" r="${k % 4 === 0 ? 3.2 : 2.2}" fill-opacity="${k % 3 === 0 ? 0.5 : 0.3}"/>`).join('')}</g></svg>`;
-  function greeting() { const h = new Date().getHours(), part = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; const n = (P.me || '').trim().split(/\s+/)[0]; return part + (n ? ', ' + n : ''); }
   function viewHome() {
-    const started = TOPICS.filter(t => best(t.id) !== null).length, secure = TOPICS.filter(t => (best(t.id) || 0) >= 80).length;
-    const overall = Math.round(TOPICS.reduce((s, t) => s + (best(t.id) || 0), 0) / TOPICS.length);
-    const mocks = Object.keys(MOCKS).reduce((a, k) => a.concat(P.mockHist[k] || []), []);
-    const bestMock = mocks.length ? Math.max(...mocks.map(h => pctOf(h.tot, SITE.paperMarks))) : null;
     const inProg = Object.keys(MOCKS).filter(p => ['answer','mark'].includes(P.mock[p]?.phase))
       .sort((a,b) => (P.mock[b].lastVisit || P.mock[b].start || 0) - (P.mock[a].lastVisit || P.mock[a].start || 0))[0];
-    const weak = TOPICS.filter(t => best(t.id) !== null).sort((a, b) => best(a.id) - best(b.id)).slice(0, 4);
-    const specGreen = CHECK.filter(c => P.check[c[0]] === 'g').length;
-    const ws = weekStart(dayNum()), tasks = planTasks(ws, planFor(ws)), tdone = tasks.filter(x => x.done).length, due = fcDue(cards()).length, sk = streak();
     const cta = inProg ? `<a class="btn hero-cta" href="${mockResume(inProg)}">Resume ${esc(MOCKS[inProg].title)}</a>` : `<a class="btn hero-cta" href="#/recall/daily/x">Start today's revision</a>`;
-    const stat = (ic, hc, val, lab, href) => `<a class="stat st2 ${hc}" href="${href}"><span class="sti">${iconSvg(ic, 18)}</span><b>${val}</b><span>${lab}</span></a>`;
-    const tiles = p => areasIn(p).map(a => `<a class="atile ${AREAS[a].hue} dist-${AREA_DISTRICT[a]}" href="#/area/${a}"><span class="bgi" aria-hidden="true">${iconSvg(AREA_ICON[a], 96)}</span><span class="tab">Area ${a}</span><span class="ai">${iconSvg(AREA_ICON[a], 30)}</span><b>${esc(AREAS[a].name)}</b><span class="meta">${topicsIn(a).length ? topicsIn(a).length + ' topics' : 'Planned for Stage ' + a}</span><span class="ar">${ring(areaScore(a), 52, 6)}</span></a>`).join('');
-    const qa = [['#/planner', 'cal', 'Revision planner', 'This week: ' + tdone + ' of ' + tasks.length + ' done', 'a4'], ['#/flash', 'cards', 'Flashcards', due ? due + ' due today' : 'Learn new cards', 'a8'], ['#/recall/daily/x', 'pen', 'Written recall 10', 'Recall a point and explain it', 'a1'], ['#/recall/skills/x', 'gear', 'Skills drills', 'Trace tables, code and diagrams', 'a2'], ['#/quiz/daily/x', 'check', 'Daily 10 quiz', 'Quick multiple choice', 'a3'], ['#/quiz/challenge/x', 'target', 'Challenge round', 'The hardest questions', 'a6'], ['#/checklist', 'table', 'Spec checklist', 'Rate every spec point', 'a7'], ['#/examday', 'flag', 'Exam day guide', 'Timing plan and checklists', 'a5'], ['#/technique', 'bulb', 'Exam technique', 'Command words and marks', 'a1'], ['#/practice', 'cards', 'Build a quiz', 'Pick the area and difficulty', 'a3'], ['#/share', 'users', 'Share progress', 'Send to your teacher or another device', 'a2']];
+    const feature = topicById['3.1'].org.scene;
     setView(`<div class="wrap home">
-      <section class="hero hero2 hero3">${heroNet()}<div class="hero-in">
-        <div class="hero-top"><div><p class="kick">${esc(greeting())}</p><h1>${esc(SITE.title)}</h1></div><div class="hero-illo">${heroIllo()}</div></div>
-        <p class="hero-sub">${esc(SITE.short)}. Revise both Core papers, practise Python and sit a timed mock.</p>
-        <div class="today"><a class="tchip" href="#/planner">${iconSvg('flame', 18)}<span><b>${sk}</b> day streak</span></a><a class="tchip" href="#/flash">${iconSvg('cards', 18)}<span><b>${due}</b> card${due === 1 ? '' : 's'} due</span></a><a class="tchip" href="#/planner">${iconSvg('cal', 18)}<span><b>${tdone} of ${tasks.length}</b> this week</span></a></div>
-        <div class="cds">${examCountdown(1)}${examCountdown(2)}</div>
-        <div class="btnrow">${cta}<a class="btn hero-ghost" href="#/technique">How the exam works</a></div>
-      </div></section>
-      ${CAN_SAVE ? '' : '<div class="tip" role="status"><b>Progress will not be saved here.</b> This browser window cannot store anything, so your scores will be lost when you close it. Open the portal in a normal browser tab to keep your progress.</div>'}${startHtml()}${weekCard()}
-      <section class="statrow" aria-label="Your progress">
-        <div class="stat big"><span class="ov">${ring(overall, 72, 8)}</span><div><b>Overall</b><span>average score across all ${TOPICS.length} topics</span></div></div>
-        ${stat('shield', 'a7', secure + '<small> of ' + TOPICS.length + '</small>', 'topics secure', '#/paper/1')}${stat('check', 'a1', started + '<small> of ' + TOPICS.length + '</small>', 'topics started', '#/paper/1')}${stat('table', 'a3', specGreen + '<small> of ' + CHECK.length + '</small>', 'spec points green', '#/checklist')}${stat('clock', 'a6', bestMock === null ? 'None yet' : bestMock + '%', 'best mock score', '#/mock/1')}
-      </section>
-      <section class="netwrap"><h2 class="deco">Your revision network</h2><p class="small muted" style="margin-top:0">One line for each area and one station for each topic. Tap a station to go there.</p>${networkMap()}</section>
-      ${[1, 2].map(p => `<section class="psec"><div class="phead"><h2>Paper ${p}</h2><span>${PAPER_TEXT[p]}. ${SITE.paperMarks} marks in ${durText()}.</span></div><div class="areagrid">${tiles(p)}</div><div class="btnrow">${mocksFor(p).map(k => `<a class="btn hl" href="#/mock/${k}">${iconSvg('clock', 20)} ${MOCKS[k].short}</a>`).join('')}${TOPICS.some(t => t.paper === p) ? `<a class="btn" href="#/recall/paper/${p}">Written recall</a>` : ''}<a class="btn" href="#/paper/${p}">Paper ${p} overview</a></div></section>`).join('')}
-      <h2 class="deco">Quick practice</h2>
-      <div class="qagrid">${qa.map(x => `<a class="qa ${x[4]}" href="${x[0]}"><span class="qi">${iconSvg(x[1], 26)}</span><b>${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div>
-      <h2 class="deco">Search the portal</h2>
-      <input class="search" id="q" type="search" placeholder="Topics, key terms, exam questions" aria-label="Search the portal" autocomplete="off">
+      <section class="hero studio-hero"><div class="studio-lead">
+        <p class="studio-kicker">Barnsley College <span> / </span> T Level Core revision</p>
+        <h1>Software<br>Development<span class="edition-dot" aria-hidden="true">.</span></h1>
+        <p class="studio-intro">Work through a software problem, trace the Python and practise a written exam answer.</p>
+        <div class="studio-actions">${cta}</div>
+        <div class="cds" aria-label="Exam countdowns">${examCountdown(1)}${examCountdown(2)}</div>
+      </div><a class="studio-feature" href="#/topic/3.1">
+        <img src="${feature.src}" width="960" height="540" alt="">
+        <span class="feature-caption"><small>Topic 3.1 · Accessibility</small><strong>Who can use this kiosk?</strong></span><span class="feature-open" aria-hidden="true"></span>
+      </a></section>
+      <section class="paper-choice" aria-labelledby="paper-choice-heading"><h2 id="paper-choice-heading">Choose your paper</h2>
+        <div class="paper-options">${paperLink(1)}${paperLink(2)}</div></section>
+      ${CAN_SAVE ? '' : '<div class="tip" role="status"><b>Progress will not be saved here.</b> This browser window cannot store anything, so your scores will be lost when you close it. Open the portal in a normal browser tab to keep your progress.</div>'}
+      <nav class="home-paths" aria-label="More ways to revise"><a href="#/topics">Browse topics</a><a href="#/planner">Revision planner</a><a href="#/tools">Revision tools and progress</a></nav>
+      <p class="home-credit">Barnsley College · Independent revision for the T Level Core exams</p>
+    </div>`);
+  }
+
+  function viewTopics() {
+    const tiles = p => areasIn(p).map(a => `<a class="atile ${AREAS[a].hue} dist-${AREA_DISTRICT[a]}" href="#/area/${a}"><span class="bgi" aria-hidden="true">${iconSvg(AREA_ICON[a], 96)}</span><span class="tab">Area ${a}</span><span class="ai">${iconSvg(AREA_ICON[a], 30)}</span><b>${esc(AREAS[a].name)}</b><span class="meta">${topicsIn(a).length ? topicsIn(a).length + ' topics' : 'Planned for Stage ' + a}</span><span class="ar">${ring(areaScore(a), 52, 6)}</span></a>`).join('');
+    setView(`<div class="wrap topic-directory">${crumbs([['Home','#/'],['Browse topics']])}<h1>Browse topics</h1>
+      <label class="topic-search" for="q">Search topics, key terms and exam questions</label>
+      <input class="search" id="q" type="search" autocomplete="off" placeholder="For example, binary search">
       <ul class="results" id="res"></ul>
-      ${weak.length ? `<h2 class="deco">Revise next</h2><ul class="toplist">${weak.map(t => `<li class="${hue(t)}"><a href="#/topic/${t.id}"><span class="tid">${t.id}</span><span class="tt">${esc(t.title)}</span>${statusChip(t.id)}</a></li>`).join('')}</ul>` : '<p class="muted" style="margin-top:20px">Start anywhere: the tiles fill up as you go.</p>'}
-      <div class="foot">Original questions written in the style of the Pearson sample assessment materials for the ${esc(SITE.qual)}${SITE.qualNote ? ' (' + esc(SITE.qualNote) + ')' : ''}. Not official Pearson material. Your scores and answers are stored on this device only. Use <a href="#/share">Share progress</a> to send them to your teacher or move them to another device. Teachers: <a href="#/teacher">class progress view</a>.
-        <label class="chk" style="border:0;margin-top:8px"><input type="checkbox" data-stamps${P.stamps === false ? '' : ' checked'}><span>Show the ${esc(SITE.teacher)} stamps after tests</span></label>
-        <div style="margin-top:8px"><button class="btn small" data-act="reset" id="reset">Reset my progress</button></div></div>
+      ${[1,2].map(p => `<section class="psec"><h2>Paper ${p}</h2><div class="areagrid">${tiles(p)}</div></section>`).join('')}
+      <details class="tool-group"><summary>Explore the topic map</summary><p>Choose a station to open its topic.</p>${networkMap()}</details>
     </div>`);
     const q = $('#q'), res = $('#res');
     q.addEventListener('input', () => { const v = q.value.trim(); res.innerHTML = v.length < 2 ? '' : resultsHtml(v, 6); });
     q.addEventListener('keydown', e => { if (e.key === 'Enter' && q.value.trim().length > 1) location.hash = '#/search/' + encodeURIComponent(q.value.trim()); });
+  }
+
+  function viewRevisionTools() {
+    const started = TOPICS.filter(t => best(t.id) !== null).length, secure = TOPICS.filter(t => (best(t.id) || 0) >= 80).length;
+    const overall = Math.round(TOPICS.reduce((s, t) => s + (best(t.id) || 0), 0) / TOPICS.length);
+    const mocks = Object.keys(MOCKS).reduce((a, k) => a.concat(P.mockHist[k] || []), []);
+    const bestMock = mocks.length ? Math.max(...mocks.map(h => pctOf(h.tot, SITE.paperMarks))) : null;
+    const weak = TOPICS.filter(t => best(t.id) !== null).sort((a, b) => best(a.id) - best(b.id)).slice(0, 4);
+    const specGreen = CHECK.filter(c => P.check[c[0]] === 'g').length;
+    const ws = weekStart(dayNum()), tasks = planTasks(ws, planFor(ws)), tdone = tasks.filter(x => x.done).length, due = fcDue(cards()).length, sk = streak();
+    const stat = (ic, hc, val, lab) => `<div class="stat st2 ${hc}"><span class="sti">${iconSvg(ic, 18)}</span><b>${val}</b><span>${lab}</span></div>`;
+    const links = items => '<ul class="tool-links">' + items.map(([url,label]) => `<li><a href="#/${url}">${label}</a></li>`).join('') + '</ul>';
+    setView(`<div class="wrap revision-tools">${crumbs([['Home','#/'],['Revision tools and progress']])}
+      <h1>Revision tools and progress</h1>
+      <details class="tool-group"><summary>Practice and exam preparation</summary>
+        ${links([['flash','Flashcards'],['recall/skills/x','Skills drills'],['recall/daily/x','Daily written recall'],['quiz/daily/x','Daily quiz'],['quiz/challenge/x','Challenge round'],['practice','Build a quiz'],['checklist','Spec checklist'],['examday','Exam day guide']])}
+      </details>
+      <details class="tool-group" id="progress"><summary>Your progress and study plan</summary>
+        <div class="study-record"><span>${sk} day streak</span><span>${due} flashcards due</span><span>${tdone} of ${tasks.length} weekly tasks done</span></div>
+      <section class="statrow" aria-label="Your progress">
+        <div class="stat big"><span class="ov">${ring(overall, 72, 8)}</span><div><b>Overall</b><span>average score across all ${TOPICS.length} topics</span></div></div>
+        ${stat('shield', 'a7', secure + '<small> of ' + TOPICS.length + '</small>', 'topics secure')}${stat('check', 'a1', started + '<small> of ' + TOPICS.length + '</small>', 'topics started')}${stat('table', 'a3', specGreen + '<small> of ' + CHECK.length + '</small>', 'spec points green')}${stat('clock', 'a6', bestMock === null ? 'None yet' : bestMock + '%', 'best mock score')}
+      </section>
+
+        ${links([['planner','Open revision planner'],['share','Share or back up progress']])}
+        ${weak.length ? `<h2>Revise next</h2><ul class="toplist">${weak.map(t => `<li class="${hue(t)}"><a href="#/topic/${t.id}"><span class="tid">${t.id}</span><span class="tt">${esc(t.title)}</span>${statusChip(t.id)}</a></li>`).join('')}</ul>` : ''}
+        ${startHtml()}${weekCard()}
+      </details>
+      <details class="tool-group"><summary>Teacher view and device options</summary>
+        ${links([['teacher','Class progress view'],['settings','Reading, display and stamps'],['share','Transfer progress to another device']])}
+        <button class="btn small" data-act="reset" id="reset">Reset my progress</button>
+      </details>
+      <p class="home-credit">Original Barnsley College revision materials. Scores and answers are saved in this browser.</p>
+    </div>`);
   }
 
   const $ = (s, r) => (r || document).querySelector(s);
@@ -17183,13 +17657,15 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
   function viewPaper(p) {
     if (p !== 1 && p !== 2) return viewHome();
     const ao = p === 1 ? [['AO1 recall and understanding', 30, 'a1'], ['AO2 apply to a scenario', 39, 'a2'], ['AO3 analyse and evaluate', 21, 'a4']] : [['AO1 recall and understanding', 31, 'a1'], ['AO2 apply to a scenario', 38, 'a2'], ['AO3 analyse and evaluate', 21, 'a4']];
-    setView(`<div class="wrap">${crumbs([['Home', '#/'], ['Paper ' + p]])}
-      <h1>Paper ${p}</h1>
-      <p class="muted">Areas ${areasIn(p)[0]} to ${areasIn(p).slice(-1)[0]}. ${SITE.paperMarks} marks in ${durText()}, set and marked by Pearson. Date: ${PAPER_TEXT[p]}.</p>
+    setView(`<div class="wrap paper-overview">${crumbs([['Home', '#/'], ['Paper ' + p]])}
+      <header class="paper-cover sp-${p}"><p class="paper-id">Software Development · Core exam</p><h1>Paper ${p}</h1>
+        <p class="cover-title">${paperOverview[p].title}</p><p>${paperOverview[p].scope}</p>
+        <dl class="paper-facts"><div><dt>Marks</dt><dd>${SITE.paperMarks}</dd></div><div><dt>Time allowed</dt><dd>${durText()}</dd></div><div><dt>Provisional date</dt><dd>${PAPER_TEXT[p]}, morning</dd></div></dl>
+      </header>
       <div class="paper">${markBar(p)}${areaList(p)}</div>
       <h2>What the paper looks like</h2>
       <ul class="must">${SITE.paperGuide.concat(SITE.paperNotes[p]).map(g => `<li>${esc(g)}</li>`).join('')}</ul>
-      <h3>Where the marks are</h3>
+      <h3>Where the marks are by assessment objective</h3>
       <div class="aobar">${ao.map(a => `<span class="${a[2]}" style="flex:${a[1]};background:var(--hue)">${a[1]}</span>`).join('')}</div>
       <p class="small muted">${ao.map(a => a[0] + ' (' + a[1] + ' marks)').join(', ')}. Application carries the largest single share.</p>
       <div class="btnrow" ${TOPICS.some(t => t.paper === p) ? '' : 'style="display:none"'}><a class="btn primary" href="#/recall/paper/${p}">Written recall</a><a class="btn" href="#/quiz/paper/${p}">Paper ${p} quiz</a><a class="btn" href="#/set/${p}/short">Short answer practice set</a><a class="btn" href="#/set/${p}/long">Extended answer practice set</a></div>
@@ -17202,10 +17678,10 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
     if (!AREAS[a]) return viewHome();
     const ts = topicsIn(a);
     if (!ts.length) return setView('<div class="wrap"><a href="#/paper/' + AREAS[a].paper + '">Paper ' + AREAS[a].paper + '</a><h1>' + esc(AREAS[a].name) + '</h1><p>This area is planned for Stage ' + a + '.</p><a href="#/area/1">Study Problem solving</a></div>');
-    setView(`<div class="wrap ${AREAS[a].hue}">${crumbs([['Home', '#/'], ['Paper ' + AREAS[a].paper, '#/paper/' + AREAS[a].paper], ['Area ' + a]])}
+    setView(`<div class="wrap area-directory ${AREAS[a].hue}">${crumbs([['Home', '#/'], ['Paper ' + AREAS[a].paper, '#/paper/' + AREAS[a].paper], ['Area ' + a]])}
       <div class="banner ${AREAS[a].hue}"><span class="bi">${iconSvg(AREA_ICON[a], 34)}</span><div class="bt"><span class="bk">Area ${a}, Paper ${AREAS[a].paper}. ${ts.length} topics</span><h1>${esc(AREAS[a].name)}</h1></div><span class="br">${ring(areaScore(a), 60, 7)}</span></div>
       <div class="btnrow"><a class="btn primary" href="#/recall/area/${a}">Written recall on this area</a><a class="btn" href="#/quiz/area/${a}">Quiz on this area</a><a class="btn" href="#/checklist/all/${a}">Spec checklist</a></div>
-      <ul class="toplist">${ts.map(t => { const ex = examOf(t.id), done = ex.filter(x => P.exam[x.id]).length; return `<li class="${hue(t)}"><a href="#/topic/${t.id}"><span class="tid">${t.id}</span><span class="tt">${esc(t.title)}<span class="sub">${t.quiz.length} quiz and ${(RECALL[t.id] || []).length} recall questions${ex.length ? ', ' + done + ' of ' + ex.length + ' exam questions marked' : ''}</span></span>${statusChip(t.id)}</a></li>`; }).join('')}</ul>
+      <h2>Choose a topic</h2><ul class="toplist">${ts.map(t => { const ex = examOf(t.id), done = ex.filter(x => P.exam[x.id]).length; return `<li class="${hue(t)}"><a href="#/topic/${t.id}"><span class="tid">${t.id}</span><span class="tt">${esc(t.title)}<span class="lesson-preview">${esc(WORKED_CASES[t.id].title)}</span><span class="sub">${t.quiz.length} quiz and ${(RECALL[t.id] || []).length} recall questions${ex.length ? ', ' + done + ' of ' + ex.length + ' exam questions marked' : ''}</span></span>${statusChip(t.id)}</a></li>`; }).join('')}</ul>
     </div>`);
   }
 
@@ -17298,9 +17774,21 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
       <p><b>${esc(scene.q)}</b></p><details class="topic-group"><summary>Compare your explanation</summary><p>${esc(scene.answer)}</p></details>`;
   }
 
+  function workedCase(id) {
+    const example = WORKED_CASES[id];
+    return `<section class="worked-case" aria-labelledby="case-title">
+      <header class="case-brief"><p class="case-kind">Worked example</p><h2 id="case-title">${esc(example.title)}</h2><p>${esc(example.situation)}</p></header>
+      <div class="case-method"><h3>Work through it</h3><ol>${example.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
+      <div class="case-try"><h3>Your turn</h3><p>${esc(example.question)}</p>
+        <details><summary>Compare your answer</summary><p>${esc(example.answer)}</p></details></div>
+    </section>`;
+  }
+
   function viewTopic(id, tab) {
     const t = topicById[id]; if (!t) return viewHome();
-    const sams = [].concat(SAM1.filter(r => r[4].split(' / ').includes(id)).map(r => 'Paper 1 Q' + r[0] + ' (' + r[1].replace('*', '') + ' marks)'), SAM2.filter(r => r[4].split(' / ').includes(id)).map(r => 'Paper 2 Q' + r[0] + ' (' + r[1] + ' marks)'));
+    const sams = Object.entries(samplePapers).flatMap(([paper, parts]) => parts
+      .filter(part => part.topic === id)
+      .map(({ part, marks }) => `Paper ${paper} Q${part} (${marks} ${marks === 1 ? 'mark' : 'marks'})`));
     const tabs = [['organiser', 'Organiser'], ['quiz', 'Quiz'], ['recall', 'Recall'], ['exam', 'Exam Qs']].map(([k, l]) => `<a href="#/topic/${id}/${k}"${tab === k ? ' aria-current="page"' : ''}>${l}</a>`).join('');
     let body = '';
     if (tab === 'quiz') {
@@ -17320,7 +17808,7 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
         + (sams.length ? `<h2>Sample paper questions on this topic</h2><p>Find these in the Pearson sample assessment material: ${sams.map(esc).join('; ')}.</p>` : '');
     } else {
       const o = t.org;
-      body = `<p class="lede">${esc(o.sum)}</p>${o.scene ? sceneHtml(o.scene) : ''}${o.lab ? labHtml(o) : codeHtml(o.code)}${o.searchLab ? labHtml(o) : ''}${o.testBench ? benchHtml() : o.table ? tableHtml(o.table) : ''}${espBox(t.id)}
+      body = `${workedCase(id)}<h2>Revision notes</h2><p class="lede">${esc(o.sum)}</p>${o.scene ? sceneHtml(o.scene) : ''}${o.lab ? labHtml(o) : codeHtml(o.code)}${o.searchLab ? labHtml(o) : ''}${o.testBench ? benchHtml() : o.table ? tableHtml(o.table) : ''}${espBox(t.id)}
         ${o.groups ? groupedOrganiser(o) : (o.figs || []).map(figHtml).join('') + '<h2>Key terms</h2><dl class="terms">' + o.terms.map(x => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('') + '</dl>'}
         <h2>Must know</h2><ul class="must">${o.must.map(m => `<li>${esc(m)}</li>`).join('')}</ul>${mistakesBlock(t.id)}
         <div class="tip"><b>Exam tip.</b> ${esc(o.tip)}</div>${checkBox(id)}
@@ -17467,8 +17955,8 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
         <label class="field"><span>Conclusion (decide, then say which points matter most)</span><textarea id="ec" rows="3"></textarea></label>
         <ul class="must"><li>Does every point use a detail from the question?</li><li>Does the conclusion pick a side?</li><li>Does it say why one point outweighs another?</li></ul>`;
     } else {
-      const tbl = (rows, p) => `<div class="tbl-wrap"><table class="sam"><tr><th>Q</th><th>Marks</th><th>Command</th><th>What it tested</th><th>Topic</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${r[4].split(' / ').map(id => topicById[id] ? `<a href="#/topic/${id}">${id}</a>` : id).join(' / ')}</td></tr>`).join('')}</table></div>`;
-      body = `<p class="lede">What the real sample papers asked, so you can see the pattern. Ask your teacher for the full sample papers and mark schemes to try.</p><h2>Paper 1</h2>${tbl(SAM1, 1)}<h2>Paper 2</h2>${tbl(SAM2, 2)}<p class="small muted">Explain + means explain with additional justification.</p>`;
+      const tbl = parts => `<div class="tbl-wrap"><table class="sam"><thead><tr><th>Part</th><th>Marks</th><th>Command</th><th>What it tested</th><th>Topic</th></tr></thead><tbody>${parts.map(({ part, marks, command, note, topic }) => `<tr><th scope="row">${esc(part)}</th><td>${marks}</td><td>${esc(command)}</td><td>${esc(note)}</td><td><a href="#/topic/${topic}">${topic}</a></td></tr>`).join('')}</tbody></table></div>`;
+      body = `<p class="lede">Find each part of the Software Development sample papers below. Follow its topic link to revise the skill it assessed.</p><h2>Paper 1</h2>${tbl(SAM1)}<h2>Paper 2</h2>${tbl(SAM2)}`;
     }
     setView(`<div class="wrap">${crumbs([['Home', '#/'], ['Exam technique']])}<h1>Exam technique</h1><div class="tabs" role="navigation" aria-label="Technique sections">${tabs}</div>${body}</div>`);
     if (tab === 'build') {
@@ -17789,7 +18277,7 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
   }
   function ckRow(c, showTopic) {
     const v = P.check[c[0]] || '';
-    return `<li class="ck${v ? ' v' + v : ''}" data-row="${c[0]}"><div class="ckt"><span class="ckid">${c[0]}</span>I can ${esc(c[2])}.${showTopic ? ` <a class="small" href="#/topic/${c[1]}">Revise ${c[1]}</a>` : ''}</div>${ragButtons(c[0])}</li>`;
+    return `<li class="ck${v ? ' v' + v : ''}" data-row="${c[0]}"><div class="ckt"><span class="ckid">Point ${c[0]}</span>I can ${esc(c[2])}.${showTopic ? ` <a class="small" href="#/topic/${c[1]}">Revise ${c[1]}</a>` : ''}</div>${ragButtons(c[0])}</li>`;
   }
   function checkBox(id) {
     const items = CHECK.filter(c => c[1] === id);
@@ -18381,6 +18869,8 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
     if (a === 'recall') { const s = recallSpec(b, c); if (!s || !s.items.length) return viewHome(); return startRecall(s); }
     if (a === 'checklist') return viewChecklist(b || 'all', c);
     if (a === 'flash') { if (!b) return viewFlash(); return startFlash(b, c || 'all', parts[3]); }
+    if (a === 'topics') return viewTopics();
+    if (a === 'tools') return viewRevisionTools();
     if (a === 'planner') return viewPlanner();
     if (a === 'share') return viewShare();
     if (a === 'teacher') { TV = null; return viewTeacher(); }
@@ -18408,11 +18898,11 @@ MOCKS[4].sections[1].qs.find(q => q.n === '12').parts[1].modelFig = ['mockRelati
     if (act === 'tvgo') { renderTeacher(); return; }
     if (act === 'rdgo' && canSpeak) { readGo(el); return; }
     if (act === 'rdtest' && canSpeak) { speak('This is how the portal sounds when it reads to you.'); return; }
-    if (act === 'starthide') { P.start = P.start || {}; P.start.hide = true; save(); viewHome(); return; }
+    if (act === 'starthide') { P.start = P.start || {}; P.start.hide = true; save(); el.closest('.start').remove(); return; }
     if (act === 'nostamps') { P.stamps = false; save(); document.querySelectorAll('.stampbox').forEach(b => b.remove()); return; }
     if (act === 'reveal') { el.disabled = true; revealScheme(); logAct('exam'); return; }
     if (act === 'setnext') { EX.i++; if (EX.i >= EX.ids.length) finishSet(); else viewExam(EX.ids[EX.i], true); return; }
-    if (act === 'reset') { if (el.dataset.sure) { P = { topic: {}, exam: {}, ans: {}, recall: {}, mock: {}, mockHist: {}, check: {}, fc: {}, act: {}, plan: {}, mdates: {}, me: '', ed: {}, stamps: true, a11y: P.a11y || {}, start: {} }; save(); viewHome(); } else { el.dataset.sure = '1'; el.textContent = 'Tap again to erase all scores and answers'; } return; }
+    if (act === 'reset') { if (el.dataset.sure) { P = { topic: {}, exam: {}, ans: {}, recall: {}, mock: {}, mockHist: {}, check: {}, fc: {}, act: {}, plan: {}, mdates: {}, me: '', ed: {}, stamps: true, a11y: P.a11y || {}, start: {} }; save(); route(); } else { el.dataset.sure = '1'; el.textContent = 'Tap again to erase all scores and answers'; } return; }
     if (act === 'rag') { setRag(el.dataset.id, el.dataset.v); return; }
     if (act === 'mstart' || act === 'mfinish' || act === 'mresults') { mockAct(act, +el.dataset.p, el); return; }
     if (act === 'rcheck' && RC && !RC.checked) { recallCheck(); return; }
